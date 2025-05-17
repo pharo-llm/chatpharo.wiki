@@ -5,12 +5,11 @@ Welcome to the ChatPharo Wiki! This wiki explains the classes, structure, and in
 ## Table of Contents
 
 1. [Overview](#overview)
-. [Core Classes](#core-classes)
+2. [Core Classes](#core-classes)
 
    * [Agent](#agent)
    * [OllamaApi](#ollamaapi)
-   * [ChatPharo](#chatpharo
-   )
+   * [ChatPharo](#chatpharo)
 3. [Presenters](#presenters)
 
    * [ChatPharoChatPresenter](#chatpharochatpresenter)

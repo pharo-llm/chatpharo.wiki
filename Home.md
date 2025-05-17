@@ -1,34 +1,35 @@
-# ChatPharo2 Wiki
+# ChatPharo Wiki
 
-Welcome to the ChatPharo2 Wiki! This wiki explains the classes, structure, and interactions in the AI-ChatPharo2 system, designed for integrating Pharo with LLMs via the Ollama API.
+Welcome to the ChatPharo Wiki! This wiki explains the classes, structure, and interactions in the AI-ChatPharo system, designed for integrating Pharo with LLMs via the Ollama API.
 
 ## Table of Contents
 
 1. [Overview](#overview)
-2. [Core Classes](#core-classes)
+. [Core Classes](#core-classes)
 
    * [Agent](#agent)
    * [OllamaApi](#ollamaapi)
-   * [ChatPharo2](#chatpharo2)
+   * [ChatPharo](#chatpharo
+   )
 3. [Presenters](#presenters)
 
-   * [ChatPharoChatPresenter2](#chatpharochatpresenter2)
-   * [ChatPharoMessagePresenter2](#chatpharomessagepresenter2)
-   * [ChatPharoPresenter2](#chatpharopresenter2)
-   * [ChatPharoSettingsPresenter2](#chatpharosettingspresenter2)
-   * [ChatPharoTemporaryChatPresenter2](#chatpharotemporarychatpresenter2)
+   * [ChatPharoChatPresenter](#chatpharochatpresenter)
+   * [ChatPharoMessagePresenter](#chatpharomessagepresenter)
+   * [ChatPharoPresenter](#chatpharopresenter)
+   * [ChatPharoSettingsPresenter](#chatpharosettingspresenter)
+   * [ChatPharoTemporaryChatPresenter](#chatpharotemporarychatpresenter)
 4. [Models](#models)
 
-   * [ChatPharoChat2](#chatpharochat2)
-   * [ChatPharoMessage2](#chatpharomessage2)
-   * [ChatPharoSettings2](#chatpharosettings2)
-   * [ChatPharoTemporaryChat2](#chatpharotemporarychat2)
+   * [ChatPharoChat](#chatpharochat)
+   * [ChatPharoMessage](#chatpharomessage)
+   * [ChatPharoSettings](#chatpharosettings)
+   * [ChatPharoTemporaryChat](#chatpharotemporarychat)
 
 ---
 
 ## Overview
 
-ChatPharo2 is a modular chat interface that connects Pharo to LLMs using the Ollama API. It separates concerns into adapters, presenters, and model objects for clarity and flexibility.
+ChatPharo is a modular chat interface that connects Pharo to LLMs using the Ollama API. It separates concerns into adapters, presenters, and model objects for clarity and flexibility.
 
 ---
 
@@ -50,7 +51,7 @@ ChatPharo2 is a modular chat interface that connects Pharo to LLMs using the Oll
   * Fetching version and model metadata
 * Builds complete prompts with prefix and system messages.
 
-### ChatPharo2
+### ChatPharo
 
 * Main entry point.
 * Holds settings and multiple chat instances.
@@ -60,27 +61,27 @@ ChatPharo2 is a modular chat interface that connects Pharo to LLMs using the Oll
 
 ## Presenters
 
-### ChatPharoChatPresenter2
+### ChatPharoChatPresenter
 
 * Manages the layout for a single chat session.
 * Connects UI elements (text field, buttons) to the chat model.
 
-### ChatPharoMessagePresenter2
+### ChatPharoMessagePresenter
 
 * Presents a single message pair (user + assistant response).
 * Parses content/answer using Microdown.
 
-### ChatPharoPresenter2
+### ChatPharoPresenter
 
 * Manages the main interface with multiple chat tabs.
 * Toolbar includes actions for creating, deleting, and saving chats.
 
-### ChatPharoSettingsPresenter2
+### ChatPharoSettingsPresenter
 
 * Provides a UI for API/model configuration.
 * Allows users to refresh model list and select models.
 
-### ChatPharoTemporaryChatPresenter2
+### ChatPharoTemporaryChatPresenter
 
 * Used for transient chat interactions.
 * Simple layout with a text field and submit/cancel buttons.
@@ -89,23 +90,23 @@ ChatPharo2 is a modular chat interface that connects Pharo to LLMs using the Oll
 
 ## Models
 
-### ChatPharoChat2
+### ChatPharoChat
 
 * Holds chat messages.
 * Interacts with Ollama API to get assistant responses.
 * Manages prompt processing with background processes.
 
-### ChatPharoMessage2
+### ChatPharoMessage
 
 * Stores individual message content and answer.
 * Provides its own presenter for UI display.
 
-### ChatPharoSettings2
+### ChatPharoSettings
 
 * Stores the current API adapter (`OllamaApi`).
 * Allows selecting the active LLM model.
 
-### ChatPharoTemporaryChat2
+### ChatPharoTemporaryChat
 
 * Lightweight model for one-off interactions.
 * Stores `text` and callbacks for submit/cancel.

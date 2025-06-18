@@ -309,6 +309,6 @@ For headless CI use *Babel + PharoLauncher* docker images; load baseline then i
 
 ## License & Credits
 
-* © 2023‑2025 **Omar Abed El Kader** and contributors – MIT.
+* © 2025 **Omar ABEDELKADER* and contributors – MIT.
 * Built on *Pharo [https://pharo.org](https://pharo.org)*.
 * Thanks to the **ESUG & Pharo Consortium** community for feedback.

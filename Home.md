@@ -101,7 +101,7 @@ ChatPharoSettings default presenter open.
 
 ## First Run & Quick Tour
 
-1. **World ▶ Tools ▶ ChatPharo** – opens the main window.<br>
+1. **ChatPharo** ▶ **Temp ChatPharo** (opens the main window)<br>
    You start with no chats; click *New Chat* (toolbar) to spawn one.
 2. **Send a message**. With the default `NullAgent` you get a reminder to configure an API.
 3. **Settings dialog** (toolbar ▸ *Settings*)
@@ -131,9 +131,9 @@ Diagram of key flows:
 
 ```
 ChatPharoPresenter  ─┬─> ChatPharoChat ─┬─> ChatPharoAgent ─┬─> ChatPharoTool (REST)
-                     │                 │                   │
-                     │                 │                   └── Tools (function calls)
-                     │                 └── ChatPharoHistory <── ChatPharoHistorySaver*
+                     │                  │                   │
+                     │                  │                   └── Tools (function calls)
+                     │                  └── ChatPharoHistory <── ChatPharoHistorySaver*
                      └── Settings UI  <──────── ChatPharoSettings
 ```
 
@@ -196,17 +196,17 @@ ChatPharoPresenter  ─┬─> ChatPharoChat ─┬─> ChatPharoAgent ─┬─
    Keep it restricted to *Generative Language*.
 3. Paste the key in *Settings ▶ Configuration ▶ Gemini*.
 4. Select a model (`models/gemini-2.0-pro` or `-flash`).
-
+<!---
 ### Mistral (beta)
 
 The skeleton is present (`ChatPharoMistralAgent`) but wire‑up is pending. Track progress in \[issue #42].
-
+-->
 ### Adding new agents
 
 Implement the `ChatPharoAgent` protocol:
 
 ```smalltalk
-MyAgent subclass: #ChatPharoFooAgent
+MyAgent subclass: #ChatPharoAgent
     instanceVariableNames: 'host apiKey'
     classVariableNames: ''
     package: 'AI-ChatPharo-Agent'
@@ -263,18 +263,6 @@ ChatPharo adds context‑aware tabs for **Package**, **Class** and **Method**. 
 * `find_methods_with_substring`
 * `open_playground` (opens a Playground when invoked)
 
-To add a tool:
-
-```smalltalk
-ChatPharoBrowserEnvironment new
-    tools add:
-        (ChatPharoClient
-            name: 'say_hello'
-            description: 'Returns a polite greeting.'
-            parameters: (Dictionary with: 'type' -> 'object')
-            block: [:json | Dictionary with: 'greeting' -> 'Hello!'] ).
-```
-
 ---
 ## Feature Support
 
@@ -290,25 +278,11 @@ The following table summarizes major ChatPharo functionality
 
 ---
 
-
 ## Extending ChatPharo
 
 * **Add new browser tools** by subclassing `ChatPharoBrowserEnvironment` or composing additional `ChatPharoClient`s.
 * **Custom UI** – write Spec presenters; embed a `ChatPharoChatPresenter` or drive the model directly.
 * **REST tweaks** – override `ChatPharoTool` or provide a completely custom `ChatPharoAgent`.
-
----
-
-## Testing & CI
-
-All domain logic is covered by **`AI-ChatPharo-Tests`** (≈ 300 assertions).
-Run: `AI-ChatPharo-Tests` in Test Runner or programmatically:
-
-```smalltalk
-(LQTestSuite named: 'AI-ChatPharo-Tests') run.
-```
-
-For headless CI use *Babel + PharoLauncher* docker images; load baseline then invoke tests.
 
 ---
 

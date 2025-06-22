@@ -1,5 +1,3 @@
-# ChatPharo Wiki
-
 Welcome to the ChatPharo Wiki!
 
 ## Table of Contents

@@ -30,10 +30,11 @@ Welcome to the ChatPharo Wiki!
    2. [Temporary Chats](#temporary-chats)
    3. [System Browser Integration](#system-browser-integration)
 8. [Tools / Function‑Calling](#tools--function-calling)
-9. [Extending ChatPharo](#extending-chatpharo)
-10. [Testing & CI](#testing--ci)
-11. [Troubleshooting FAQ](#troubleshooting-faq)
-12. [Contributing](#contributing)
+9. [Feature Support](#feature-support)
+10. [Extending ChatPharo](#extending-chatpharo)
+12. [Testing & CI](#testing--ci)
+12. [Troubleshooting FAQ](#troubleshooting-faq)
+13. [Contributing](#contributing)
 13. [License & Credits](#license--credits)
 
 ---
@@ -276,6 +277,20 @@ ChatPharoBrowserEnvironment new
 ```
 
 ---
+## Feature Support
+
+The following table summarizes major ChatPharo functionality
+
+| Feature | v1-stable |
+|---------|------------|
+| Chat sessions with history | ✅ |
+| Temporary one-shot prompts | ✅ |
+| System Browser integration | ✅ |
+| Codebase query tools | ✅ |
+| Pluggable LLM agents | ✅ | 
+
+---
+
 
 ## Extending ChatPharo
 

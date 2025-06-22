@@ -95,7 +95,6 @@ Metacello new
 ```smalltalk
 ChatPharo new presenter open.
 ChatPharoSettings default presenter open.
-ChatPharoSettings default runTests. "Should be all green"
 ```
 
 ---
